@@ -119,9 +119,14 @@ public class MenuInicio : MonoBehaviour
 
     public void Salir(){
         MenuManager.instance.CountClicks();
-        SoundFXManager.instance.PlaySoundFXClip(cancelSFX, transform, 1f, false);
+        SoundFXManager.instance.PlaySoundFXClip(cancelSFX, transform, 1f, false); 
         Debug.Log("Leaving...");
-        Application.Quit();
+
+        #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+        #else
+            Application.Quit();
+        #endif
     }
     public void Settings() {
         MenuManager.instance.CountClicks();
