@@ -5,8 +5,12 @@ using UnityEngine.Tilemaps;
 
 public class ItemManager : MonoBehaviour{
     public static ItemManager instance;
+
     private float itemTimer;
+
+    //List of prefabs to spawn
     public List<GameObject> prefabs;
+
     private int itemGenerable, clockMaxTime;
     public GameObject prefab; //placeholder
     private float nextSpawnTime, clockTime, pointsTime;
@@ -17,8 +21,11 @@ public class ItemManager : MonoBehaviour{
     [SerializeField] private TileBase tile;
     [SerializeField] private AudioClip clockSound;
     [SerializeField] private AudioClip explosionSound;
-    [SerializeField] private Piece pieces;
     [SerializeField] private Camera mainCamera;
+
+    [SerializeField] private float minSpawnTime = 25f;
+    [SerializeField] private float maxSpawnTime = 45f;
+
     private void Awake(){
         if (instance != null && instance != this){
             Destroy(gameObject);
@@ -30,26 +37,27 @@ public class ItemManager : MonoBehaviour{
         itemGenerable = 0;
         clockTime = 0f;
         clockMaxTime = 10;
-        nextSpawnTime = Random.Range(10f, 20f);
+        nextSpawnTime = Random.Range(10f, 15f);
         pointsTime = 0f;
     }
 
     private void Update(){
         itemTimer += Time.deltaTime;
-        SpawnTimer();
-        StopItem();
         clockTime += Time.deltaTime;
         pointsTime += Time.deltaTime;
+        SpawnTimer();
+        StopItem();
     }
 
     private void SpawnTimer() {
+        //Every 25 - 45 seconds it spawns a new item
+
         if (itemTimer >= nextSpawnTime) {
             itemGenerable = Random.Range(0, prefabs.Count);
             prefab = prefabs[itemGenerable];
-
             itemTimer = 0f;
             itemGenerable = 0;
-            nextSpawnTime = Random.Range(15f, 20f);
+            nextSpawnTime = Random.Range(minSpawnTime, maxSpawnTime);
             InstantiateItem();
         }
     }
@@ -64,6 +72,8 @@ public class ItemManager : MonoBehaviour{
         itemRb.velocity = new Vector2(0, -5f);
 
     }
+
+
     private void StopItem() {
         if (itemFalling && spawnedItem != null) {
             if (spawnedItem.transform.position.y <= 0.1f) {
@@ -77,12 +87,12 @@ public class ItemManager : MonoBehaviour{
                 else if (spawnedItem.CompareTag("FastClock"))
                 {
                     Clock();
-                    StartCoroutine(ClockStepDelay(-0.2f, clockMaxTime));
+                    StartCoroutine(ClockStepDelay(0.6f, clockMaxTime));
                 }
                 else if (spawnedItem.CompareTag("FreezeClock"))
                 {
                     Clock();
-                    StartCoroutine(ClockStepDelay(1f, clockMaxTime));
+                    StartCoroutine(ClockStepDelay(2f, clockMaxTime));
                 }
                 else if (spawnedItem.CompareTag("PointMultiPlayer"))
                 {
@@ -91,11 +101,6 @@ public class ItemManager : MonoBehaviour{
                 else if (spawnedItem.CompareTag("CameraRotation"))
                 {
                     //rotateCam();
-                }
-                else if (spawnedItem.CompareTag("1LineUP"))
-                {
-                    Destroy(this.spawnedItem);
-                    //augmentLine(tile);
                 }
                 else if (spawnedItem.CompareTag("BombBlocks")) {
                     BombBlocks();
@@ -142,6 +147,7 @@ public class ItemManager : MonoBehaviour{
         Board.instance.tilemap.ClearAllTiles();
     }
 
+    //Delay of 3s for the clock animation
     private void Clock() {
         //animation
         animator.SetBool("ClockOn", true);
@@ -154,10 +160,12 @@ public class ItemManager : MonoBehaviour{
         Destroy(this.spawnedItem);
     }
 
-    private IEnumerator ClockStepDelay(float amount, float duration) { 
-        pieces.stepDelay += amount;
+    //Makes the piece slower or faster
+    private IEnumerator ClockStepDelay(float multiplier, float duration) { 
+        Piece piece = Board.instance.activePiece;
+        piece.SpeedMultiplier = multiplier;
         yield return new WaitForSeconds(duration);
-        pieces.stepDelay -= amount;
+        piece.SpeedMultiplier = 1f;
     }
 
     private IEnumerator delayPoints(float duration) {
@@ -169,43 +177,5 @@ public class ItemManager : MonoBehaviour{
         Destroy(this.spawnedItem);
         StartCoroutine(delayPoints(15f));
     }
-    /*
-    private void rotateCam() {
-        Destroy(this.spawnedItem);
-        StartCoroutine(rotateDelay(30f));
-       
-    }
-
-    private IEnumerator rotateDelay(float duration) {
-        mainCamera.transform.rotation = Quaternion.Euler(0f, 0f, 180f);
-        yield return new WaitForSeconds(duration);
-        mainCamera.transform.rotation = Quaternion.Euler(0f, 0f, 180f);
-    }
-    */
-    /*
-    private void augmentLine(TileBase tile) {
-        Destroy(this.spawnedItem);
-        Tilemap tilemap = Board.instance.tilemap;
-        RectInt bounds = Board.instance.Bounds;
-
-        // Mover todas las tiles hacia arriba una unidad
-        for (int y = bounds.yMax - 1; y >= bounds.yMin; y--) {
-            for (int x = bounds.xMin; x < bounds.xMax; x++) {
-                Vector3Int currentPos = new Vector3Int(x, y, 0);
-                Vector3Int abovePos = new Vector3Int(x, y + 1, 0);
-
-                TileBase currentTile = tilemap.GetTile(currentPos);
-                tilemap.SetTile(abovePos, currentTile);
-            }
-        }
-
-        // Agregar nueva línea en la parte inferior
-        int bottomY = bounds.yMin;
-        for (int x = bounds.xMin; x < bounds.xMax; x++) {
-            Vector3Int position = new Vector3Int(x, bottomY, 0);
-            tilemap.SetTile(position, tile);
-        }
-    }
-        */
     
 }

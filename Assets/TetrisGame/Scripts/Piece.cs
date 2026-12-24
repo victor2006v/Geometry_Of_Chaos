@@ -16,6 +16,9 @@ public class Piece : MonoBehaviour
     [SerializeField]
     AudioClip difficultyChangeSFX, lastDifficultyChangeSFX, lockSFX, hardDropSFX, rotateSFX, downSFX, moveSFX;
 
+    public float SpeedMultiplier { get; set; } = 1f;
+
+
     //Reference of the board    
     public Board board { get; private set; }
     
@@ -71,7 +74,7 @@ public class Piece : MonoBehaviour
         this.data = data;
 
         this.rotationIndex = 0;
-        this.stepTime = Time.time + this.stepDelay;
+        this.stepTime = Time.time + this.stepDelay * SpeedMultiplier;
         this.lockTime = 0f;
         this.lockDelayMoves = 0;
 
@@ -203,7 +206,7 @@ public class Piece : MonoBehaviour
 
     private void Step()
     {
-        this.stepTime = Time.time + this.stepDelay;
+        this.stepTime = Time.time + this.stepDelay * SpeedMultiplier;
 
         bool moved = Move(Vector2Int.down);
 

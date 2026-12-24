@@ -49,11 +49,11 @@ MonoBehaviour:
   - {fileID: 1115225180517037786, guid: 305d5af2224fe854db057e77e19ea32f, type: 3}
   - {fileID: 2942771125156223019, guid: f652d718a5d9c8b4f83c06bfc4904b58, type: 3}
   - {fileID: 169849700289265304, guid: 0514f4f9dc8241b49b80eebc8ceadf57, type: 3}
-  - {fileID: 8313946970989760288, guid: 14123c8d489282240bfc3b62b48a1a49, type: 3}
   - {fileID: 6235197910023458899, guid: 0d5fff7d61e16b143a015f2d538b4d96, type: 3}
   prefab: {fileID: 2942771125156223019, guid: f652d718a5d9c8b4f83c06bfc4904b58, type: 3}
   tile: {fileID: 11400000, guid: fb1a99ef442c3fb428a5f0cce733d752, type: 2}
   clockSound: {fileID: 8300000, guid: 5fdacf75527ecf646924256b192d4153, type: 3}
   explosionSound: {fileID: 8300000, guid: 33531f5685fc5c644bf05a223b3b0415, type: 3}
-  pieces: {fileID: 0}
   mainCamera: {fileID: 0}
+  minSpawnTime: 25
+  maxSpawnTime: 45

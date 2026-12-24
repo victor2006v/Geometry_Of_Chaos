@@ -22,7 +22,7 @@ public class Ghost : MonoBehaviour
         this.tilemap = GetComponentInChildren<Tilemap>();
         this.cells = new Vector3Int[4];
 
-        if (PlayerPrefs.GetFloat("ghostPiece") == 1) {
+        if (PlayerPrefs.GetFloat("ghostPiece", 1f) == 1) {
             this.ghostPiece = true;
         }   else ghostPiece = false;
 
