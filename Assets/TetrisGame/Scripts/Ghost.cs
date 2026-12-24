@@ -22,15 +22,14 @@ public class Ghost : MonoBehaviour
         this.tilemap = GetComponentInChildren<Tilemap>();
         this.cells = new Vector3Int[4];
 
-        this.ghostPiece = GameManager.instance.ghostPiece;
+        if (PlayerPrefs.GetFloat("ghostPiece") == 1) {
+            this.ghostPiece = true;
+        }   else ghostPiece = false;
 
-        if (ghostPiece)
-        {
+        if (ghostPiece) {
             gameObject.SetActive(true);
             Debug.Log("Activado");
-        }
-        else
-        {
+        } else {
             gameObject.SetActive(false);
         }
     }
