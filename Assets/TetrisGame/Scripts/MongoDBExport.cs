@@ -8,8 +8,6 @@ using UnityEngine;
 public class MongoDBExport : MonoBehaviour
 {
     public static MongoDBExport instance;
-    private MongoClient client;
-    private IMongoDatabase database;
     private IMongoCollection<BsonDocument> collection;
     private string playerName;
     private float time, timePlayed, score;
@@ -35,12 +33,14 @@ public class MongoDBExport : MonoBehaviour
 
     private void Start()
     {
-        string connectionString = "mongodb+srv://a22viccarnav:victor2006@geometriacluster.zxtqsud.mongodb.net/";
+        if (!MongoConfig.IsConfigured)
+        {
+            Debug.Log("Leaderboard offline: " + MongoConfig.EnvVarName + " is not set.");
+            return;
+        }
         try
         {
-            client = new MongoClient(connectionString);
-            database = client.GetDatabase("GEOMETRIADELCAOS");
-            collection = database.GetCollection<BsonDocument>("HighScoreCollection");
+            collection = MongoConfig.OpenCollection();
             ExportData();
 
         }
@@ -55,6 +55,7 @@ public class MongoDBExport : MonoBehaviour
 
     private void ExportData()
     {
+        if (collection == null) return;
         try
         {
             var allDocuments = collection.Find(new BsonDocument()).ToList();
