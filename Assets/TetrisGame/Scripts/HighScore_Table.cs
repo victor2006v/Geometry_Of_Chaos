@@ -1,67 +1,71 @@
 using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 using UnityEngine;
-using ZstdSharp.Unsafe;
 
 public class HighScore_Table : MonoBehaviour
 {
+    private const float RowHeight = 20f;
+
     [SerializeField] private Transform entryContainer;
     [SerializeField] private Transform entryTemplate;
 
+    // Texts inside entryTemplate: fill them in, then clone the template to add a row.
     [SerializeField] private TextMeshPro postText;
     [SerializeField] private TextMeshPro scoreText;
     [SerializeField] private TextMeshPro nameText;
 
-    private int rank;
+    private int rowCount;
 
     private void Awake() {
         entryTemplate.gameObject.SetActive(false);
+
+        TMP_Text title = transform.Find("HighScore Title").GetComponent<TMP_Text>();
+        title.enableWordWrapping = false;
+        title.text = "TOP " + DifficultyName(MenuManager.instance.difficulty);
     }
-    private IEnumerator Start(){
-        yield return new WaitUntil(() => MongoDBExport.instance != null && MongoDBExport.instance.playerNames.Count > 0);
 
-        var sortedList = MongoDBExport.instance.playerNames
-            .Select((name, index) => new { Name = name,
-            Score = MongoDBExport.instance.scores[index] })
-            .OrderByDescending(entry => entry.Score)
-            .ToList();
+    private IEnumerator Start() {
+        yield return new WaitUntil(() => LeaderboardLoader.instance != null && LeaderboardLoader.instance.IsDone);
 
-        float templateHeight = 20f;
-        int displayCount = Mathf.Min(11, sortedList.Count);
+        LeaderboardEntry[] entries = LeaderboardLoader.instance.Entries;
+        if (entries == null) {
+            scoreText.enableWordWrapping = false;
+            AddRow("", "OFFLINE", "");
+            yield break;
+        }
 
-        for (int i = 0; i < displayCount; i++) {
-            GameObject entry = Instantiate(entryTemplate.gameObject, entryContainer);
-            RectTransform entryRectTransform = entry.GetComponent<RectTransform>();
-            entryRectTransform.anchoredPosition = new Vector2(0, -templateHeight * i);
-            entry.SetActive(true);
-            rank = i + 1;
-
-            //Convert this to text
-
-            string rankString;
-            switch (rank) {
-                case 1:
-                    rankString = "1ST";
-                    break;
-                case 2:
-                    rankString = "2ST";
-                    break;
-                case 3:
-                    rankString = "3RD";
-                    break;
-                default:
-                    rankString = rank + "TH";
-                    break;
-
-            }
-            postText.text = rankString;
-            scoreText.text = sortedList[i].Score.ToString(); // ? ¡ahora ordenado!
-            nameText.text = sortedList[i].Name;
-
-
+        AddRow("POS", "SCORE", "NAME");
+        for (int i = 0; i < entries.Length; i++) {
+            AddRow(FormatRank(i + 1), entries[i].score.ToString(), entries[i].name);
         }
     }
-    
+
+    private void AddRow(string position, string score, string playerName) {
+        postText.text = position;
+        scoreText.text = score;
+        nameText.text = playerName;
+
+        GameObject row = Instantiate(entryTemplate.gameObject, entryContainer);
+        row.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -RowHeight * rowCount);
+        row.SetActive(true);
+        rowCount++;
+    }
+
+    private static string DifficultyName(int difficulty) {
+        switch (difficulty) {
+            case 1: return "CLASSIC";
+            case 2: return "HARD";
+            default: return "EXTREME";
+        }
+    }
+
+    // The table shows ten rows at most, so 11TH-13TH and 21ST need no special case.
+    private static string FormatRank(int rank) {
+        switch (rank) {
+            case 1: return "1ST";
+            case 2: return "2ND";
+            case 3: return "3RD";
+            default: return rank + "TH";
+        }
+    }
 }

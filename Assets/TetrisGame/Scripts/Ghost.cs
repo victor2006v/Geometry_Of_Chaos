@@ -1,9 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering.UI;
 using UnityEngine.Tilemaps;
-using static GeometriaDelCaos;
 
 public class Ghost : MonoBehaviour
 {

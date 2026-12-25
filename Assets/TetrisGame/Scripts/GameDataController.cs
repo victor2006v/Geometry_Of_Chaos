@@ -14,6 +14,9 @@ public class GameDataController : MonoBehaviour
     private void Awake(){
         if (instance != null)
         {
+            // Hand over this game's objects, so the next save does not read the previous game.
+            instance.board = board;
+            instance.ghost = ghost;
             Destroy(gameObject);
         }
         else {

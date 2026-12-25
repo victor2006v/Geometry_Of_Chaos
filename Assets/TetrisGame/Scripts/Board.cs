@@ -228,7 +228,7 @@ public class Board : MonoBehaviour{
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
         GameDataController.instance.saveData();
         MenuManager.instance.Statistics();
-        MongoConnection.instance.InitializeMongo();
+        ScoreUploader.instance.UploadScore();
         this.tilemap.ClearAllTiles();
     }
 
