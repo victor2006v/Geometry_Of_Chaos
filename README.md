@@ -1,41 +1,114 @@
-### Hey, We are Joel and Victor! <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="25px">
-
-
-[![Gmail Badge](https://img.shields.io/badge/-vcarillnav@gmail.com-c14438?style=flat-square&logo=Gmail&logoColor=white)](mailto:victorcn2006@gmail.com)
-[![Gmail Badge](https://img.shields.io/badge/-vcarillnav@gmail.com-c14438?style=flat-square&logo=Gmail&logoColor=white)](mailto:victorcn2006@gmail.com)
-
-
-<p align="left"> 
-  <img src="https://komarev.com/ghpvc/?username=victorcn2006" alt="Profile views" /> 
+<p align="center">
+  <img src="Logo.png" alt="Geometría del Caos logo" width="320">
 </p>
 
-Welcome to our Unity videogame final project workspace called Geometria del Caos!  
-Here we are going to share all our current work and also the assets that we are using 🚀
-⚠️ **Important Note:** 
-[Link](https://www.notion.so/Geometria-Del-Caos-GDD-Game-Design-Document-1e4e2e723ea7803480d5e4bfe2be5ac5?pvs=4)
+<h1 align="center">Geometry of Chaos</h1>
 
-![Game Design Document](Logo.png)
+<p align="center">
+  A Tetris-style puzzle game where falling items change the rules mid-game,<br>
+  with an online leaderboard for each difficulty.
+</p>
 
-⚠️ **Important Note:** I upload here my portfolio with all the information like projects, personal information and more stuff.
+<p align="center">
+  <img src="https://img.shields.io/badge/Unity-2022.3.45f1-000000?logo=unity" alt="Unity 2022.3.45f1">
+  <img src="https://img.shields.io/badge/C%23-game-512BD4" alt="C#">
+  <img src="https://img.shields.io/badge/Node.js-24-5FA04E?logo=nodedotjs&logoColor=white" alt="Node.js 24">
+  <img src="https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white" alt="MongoDB Atlas">
+  <img src="https://img.shields.io/badge/API-Vercel-000000?logo=vercel" alt="Vercel">
+</p>
 
-[Mi Portfolio](https://victorcn2006.github.io/mi-portfolio/)
-[Mi Portfolio](https://victorcn2006.github.io/mi-portfolio/)
+*Geometría del Caos* began as a final course project by Joel and Victor, and is now being prepared for
+public release.
 
----
+## Features
 
-### 📊 GitHub Stats
+- Hold slot, next-piece preview, optional ghost piece, wall kicks and lock delay
+- Three difficulties, with speed and music that ramp up as you level
+- Five items that help or sabotage the player
+- Online top ten per difficulty
+- Keyboard and gamepad support, with rebindable controls
 
-![victorcn2006's GitHub stats](https://github-readme-stats.vercel.app/api?username=victorcn2006&show_icons=true&hide=["issues"]&theme=tokyonight)
+### Difficulties
 
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=victorcn2006&layout=compact&theme=tokyonight)
+| Mode | Starting speed | Items |
+|---|---|---|
+| Classic | 0.7 s per row | No |
+| Hard | 0.5 s per row | Yes |
+| Extreme | 0.1 s per row | Yes |
 
----
+### Items
 
-## 🧠 Programming Languages & Tools
+After the first one, an item drops every 25 to 45 seconds.
 
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="40"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" width="40"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="40"/>
+| Item | Effect |
+|---|---|
+| Bomb | Clears the whole board |
+| Block bomb | Leaves a 3x3 block of tiles in the middle of the board |
+| Fast clock | Pieces fall faster for 10 seconds |
+| Freeze clock | Pieces fall at half speed for 10 seconds |
+| Point multiplier | Double points for 15 seconds |
 
+### Default controls
 
----
+| Action | Keyboard | Gamepad |
+|---|---|---|
+| Move | `A` / `D` or `←` / `→` | Left stick |
+| Soft drop | `S` or `↓` | Left stick down |
+| Hard drop | `Space` | Right shoulder |
+| Rotate left / right | `Q` / `E` | West / east button |
+| Hold piece | `R` | Left shoulder |
+| Pause | `Esc` | Start / Select |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Game["Unity game"] -->|"POST finished game"| API["Leaderboard API<br>(Vercel)"]
+    Game -->|"GET top ten"| API
+    API --> DB[("MongoDB Atlas")]
+```
+
+The game never connects to the database. It only knows the API's public URL, so no credentials ship
+with the build. The API checks each score against the game's rules and limits submissions per
+address. If it cannot be reached, the leaderboard shows as offline and the game stays playable.
+
+### Where to look
+
+| Path | Contents |
+|---|---|
+| [`Board.cs`](Assets/TetrisGame/Scripts/Board.cs) | Grid, spawning, hold, line clears, scoring |
+| [`Piece.cs`](Assets/TetrisGame/Scripts/Piece.cs) | Input, movement, rotation, wall kicks, lock delay |
+| [`Data.cs`](Assets/TetrisGame/Scripts/Data.cs) | Tetromino shapes and wall-kick tables |
+| [`ItemManager.cs`](Assets/TetrisGame/Scripts/Items/ItemManager.cs) | Item spawning and effects |
+| [`ScoreUploader.cs`](Assets/TetrisGame/Scripts/ScoreUploader.cs), [`LeaderboardLoader.cs`](Assets/TetrisGame/Scripts/LeaderboardLoader.cs) | Leaderboard requests |
+| [`Assets/Menu/Scripts`](Assets/Menu/Scripts) | Menus, name entry, settings |
+| [`leaderboard-api`](leaderboard-api) | Serverless API, with its tests and deployment guide |
+
+## Getting started
+
+You need **Unity 2022.3.45f1**.
+
+1. Clone the repository:
+   ```
+   git clone https://github.com/victor2006v/Geometry_Of_Chaos.git
+   ```
+2. Add the folder to Unity Hub and open it.
+3. Open `Assets/Scenes/MenuScene.unity` and press Play. Always start from this scene: it creates the
+   managers that the others depend on.
+
+The leaderboard works without any setup. Scores from the Editor go to the live table.
+
+To run the API tests, with Node.js 24:
+
+```
+cd leaderboard-api
+npm install
+npm test
+```
+
+## Authors
+
+Made by **Joel** and **Victor Carrillo** ([portfolio](https://victorcn2006.github.io/mi-portfolio/)).
+
+The original design is in the
+[Game Design Document](https://www.notion.so/Geometria-Del-Caos-GDD-Game-Design-Document-1e4e2e723ea7803480d5e4bfe2be5ac5?pvs=4).
