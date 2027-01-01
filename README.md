@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Logo.png" alt="Geometría del Caos logo" width="320">
+  <img src="Logo.png" alt="Geometry of Chaos logo" width="320">
 </p>
 
 <h1 align="center">Geometry of Chaos</h1>
@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/API-Vercel-000000?logo=vercel" alt="Vercel">
 </p>
 
-*Geometría del Caos* began as a final course project by Joel and Victor, and is now being prepared for
+*Geometry of Chaos* began as a final course project by Joel and Victor, and is now being prepared for
 public release.
 
 ## Features
@@ -27,6 +27,7 @@ public release.
 - Five items that help or sabotage the player
 - Online top ten per difficulty
 - Keyboard and gamepad support, with rebindable controls
+- Playable on Android phones and tablets, in portrait or landscape, with on-screen buttons
 
 ### Difficulties
 
@@ -59,6 +60,9 @@ After the first one, an item drops every 25 to 45 seconds.
 | Hold piece | `R` | Left shoulder |
 | Pause | `Esc` | Start / Select |
 
+On a touch screen, on-screen buttons move, rotate, drop and hold. They hide while a keyboard or
+gamepad is being used, and come back when the screen is touched.
+
 ## Architecture
 
 ```mermaid
@@ -82,6 +86,7 @@ address. If it cannot be reached, the leaderboard shows as offline and the game 
 | [`ItemManager.cs`](Assets/TetrisGame/Scripts/Items/ItemManager.cs) | Item spawning and effects |
 | [`ScoreUploader.cs`](Assets/TetrisGame/Scripts/ScoreUploader.cs), [`LeaderboardLoader.cs`](Assets/TetrisGame/Scripts/LeaderboardLoader.cs) | Leaderboard requests |
 | [`Assets/Menu/Scripts`](Assets/Menu/Scripts) | Menus, name entry, settings |
+| [`Assets/Responsive`](Assets/Responsive) | Layouts for each screen shape, on-screen buttons |
 | [`leaderboard-api`](leaderboard-api) | Serverless API, with its tests and deployment guide |
 
 ## Getting started
@@ -97,6 +102,9 @@ You need **Unity 2022.3.45f1**.
    managers that the others depend on.
 
 The leaderboard works without any setup. Scores from the Editor go to the live table.
+
+To build for Android, install the *Android Build Support* module from Unity Hub, switch the platform in
+`File > Build Settings` and press Build.
 
 To run the API tests, with Node.js 24:
 

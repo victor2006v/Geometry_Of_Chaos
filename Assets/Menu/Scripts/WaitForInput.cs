@@ -10,6 +10,12 @@ public class WaitForInput : MonoBehaviour
 
     private void OnEnable()
     {
+        StartCoroutine(DisableInput());
+    }
+
+    // Disabling the module while it is still processing a tap makes it throw an exception.
+    private IEnumerator DisableInput() {
+        yield return new WaitForEndOfFrame();
         input.enabled = false;
     }
 

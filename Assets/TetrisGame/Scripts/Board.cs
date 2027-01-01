@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Networking;
 using UnityEngine.Tilemaps;
 using TMPro;
 /*We need it to use methods from Pieces class GeometriaDelCaos*/
@@ -96,9 +98,26 @@ public class Board : MonoBehaviour{
         this.nextPieceData = GetRandomPieceData();
         GameDataController.instance.saveName();
         SpawnPiece();
+        StartCoroutine(LoadHighscore());
+    }
+
+    // Best online score of this difficulty. Without connection, the high score just follows the current game.
+    private IEnumerator LoadHighscore(){
+        if (!LeaderboardApi.IsConfigured) {
+            yield break;
+        }
+        using (UnityWebRequest request = LeaderboardApi.CreateGet(MenuManager.instance.difficulty)) {
+            yield return request.SendWebRequest();
+
+            LeaderboardEntry[] entries = LeaderboardLoader.ReadEntries(request);
+            if (entries != null && entries.Length > 0) {
+                highscore = Mathf.Max(highscore, entries[0].score);
+            }
+        }
     }
 
     private void Update(){
+        highscore = Mathf.Max(highscore, score);
         scoreText.text = score.ToString();
         highscoreText.text = highscore.ToString();
         levelText.text = level.ToString();

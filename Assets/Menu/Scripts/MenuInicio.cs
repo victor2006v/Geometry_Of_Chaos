@@ -38,7 +38,7 @@ public class MenuInicio : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame)
         {
             done = false;
             done2 = false;
@@ -69,8 +69,14 @@ public class MenuInicio : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(firstToSelect);
     }
 
-    public void Singleplayer(){
+    // Disabling the module while it is still processing a tap makes it throw an exception.
+    private IEnumerator DisableInput() {
+        yield return new WaitForEndOfFrame();
         input.enabled = false;
+    }
+
+    public void Singleplayer(){
+        StartCoroutine(DisableInput());
         difficulty = true;
         main = false;
         done2 = false;
@@ -107,7 +113,7 @@ public class MenuInicio : MonoBehaviour
         
     }
     public void Return() {
-        input.enabled = false;
+        StartCoroutine(DisableInput());
         difficulty = false;
         main = true;
         done = false;

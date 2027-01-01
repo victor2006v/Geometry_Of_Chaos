@@ -5,7 +5,21 @@ import { parseDifficultyFilter, parseScore } from '../lib/validation.js';
 const LEADERBOARD_SIZE = 10;
 const MAX_BODY_LENGTH = 2000;
 
-const fail = (status, error) => Response.json({ error }, { status });
+// The web version of the game runs on another site, so browsers need permission to call the API.
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+};
+
+const reply = (body, status = 200) =>
+  Response.json(body, { status, headers: { ...CORS_HEADERS, 'Cache-Control': 'no-store' } });
+const fail = (status, error) => reply({ error }, status);
+
+/** Browsers send this before a POST, to ask whether it is allowed. */
+export function OPTIONS() {
+  return new Response(null, { status: 204, headers: CORS_HEADERS });
+}
 
 /** GET /api/scores?difficulty=1: the best scores, highest first. */
 export async function GET(request) {
@@ -22,7 +36,7 @@ export async function GET(request) {
       .toArray();
 
     const scores = documents.map(({ Name, Score }) => ({ name: Name, score: Score }));
-    return Response.json({ scores }, { headers: { 'Cache-Control': 'no-store' } });
+    return reply({ scores });
   } catch (error) {
     console.error(error);
     return fail(503, 'Leaderboard unavailable');
@@ -50,7 +64,7 @@ export async function POST(request) {
     if (await isRateLimited(database, address)) return fail(429, 'Too many scores, try again later');
 
     await database.collection('HighScoreCollection').insertOne({ ...document, CreatedAt: new Date() });
-    return Response.json({ saved: true }, { status: 201 });
+    return reply({ saved: true }, 201);
   } catch (error) {
     console.error(error);
     return fail(503, 'Leaderboard unavailable');

@@ -553,6 +553,7 @@ GameObject:
   - component: {fileID: 195176635}
   - component: {fileID: 195176637}
   - component: {fileID: 195176636}
+  - component: {fileID: 195176638}
   m_Layer: 5
   m_Name: Exit - Button - Shadow
   m_TagString: Untagged
@@ -610,6 +611,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 4
+--- !u!114 &195176638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 195176634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d0738da64224b86b17202540181881d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!222 &195176637
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1685,9 +1698,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1326613981}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.000052198, y: -699}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: -159}
   m_SizeDelta: {x: 1920, y: 72.9165}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!61 &591898906
@@ -3005,6 +3018,7 @@ GameObject:
   - component: {fileID: 1326613979}
   - component: {fileID: 1326613978}
   - component: {fileID: 1326613982}
+  - component: {fileID: 1326613983}
   m_Layer: 5
   m_Name: Menu Canvas
   m_TagString: Untagged
@@ -3120,9 +3134,22 @@ MonoBehaviour:
   inputMapping: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   okSFX: {fileID: 8300000, guid: e717847a033aa24469ce477a154237b4, type: 3}
   cancelSFX: {fileID: 8300000, guid: 0fa486fd259281849bc68498d988651c, type: 3}
-  mainCamera: {fileID: 487446960}
-  fadeDuration: 3
-  fadeColor: {r: 0, g: 0, b: 0, a: 1}
+--- !u!114 &1326613983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326613977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc25505d4e6667a4b8b609e02cb0f9ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  landscapeArea: {x: 1920, y: 840}
+  portraitArea: {x: 1080, y: 1080}
+  portraitRects: []
+  portraitMask: {fileID: 1981803473}
 --- !u!1 &1327832574
 GameObject:
   m_ObjectHideFlags: 0
@@ -5602,6 +5629,7 @@ GameObject:
   - component: {fileID: 1981803470}
   - component: {fileID: 1981803472}
   - component: {fileID: 1981803471}
+  - component: {fileID: 1981803473}
   m_Layer: 5
   m_Name: Menu Panel
   m_TagString: Untagged
@@ -5669,6 +5697,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1981803469}
   m_CullTransparentMesh: 1
+--- !u!114 &1981803473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1981803469}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
+  m_Softness: {x: 0, y: 0}
 --- !u!1 &2001195446
 GameObject:
   m_ObjectHideFlags: 0

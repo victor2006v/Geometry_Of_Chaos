@@ -266,6 +266,7 @@ namespace UnityEngine.InputSystem.Samples.RebindUI
             action.Disable();
             // Configure the rebind.
             m_RebindOperation = action.PerformInteractiveRebinding(bindingIndex)
+                .WithControlsExcluding("<Touchscreen>")
                 .OnCancel(
                     operation =>
                     {

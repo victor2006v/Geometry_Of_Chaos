@@ -92,8 +92,8 @@ public class Piece : MonoBehaviour
 
         this.lockTime += Time.deltaTime;
 
-        bool leftHeld = left.IsPressed();
-        bool rightHeld = right.IsPressed();
+        bool leftHeld = left.IsPressed() || TouchControls.IsHeld(TouchAction.Left);
+        bool rightHeld = right.IsPressed() || TouchControls.IsHeld(TouchAction.Right);
 
         if (leftHeld && !rightHeld) {
             HorizontalHold(-1);
@@ -107,13 +107,13 @@ public class Piece : MonoBehaviour
             nextHorizontalTime = Time.time;
         }
 
-        if (rotation_left.triggered) {
+        if (rotation_left.triggered || TouchControls.WasPressed(TouchAction.RotateLeft)) {
             Rotate(-1);
-        } else if (rotation_right.triggered) { 
+        } else if (rotation_right.triggered || TouchControls.WasPressed(TouchAction.RotateRight)) { 
             Rotate(1); 
         }
 
-        if (down.IsPressed())
+        if (down.IsPressed() || TouchControls.IsHeld(TouchAction.Down))
         {
             if (Time.time >= nextDownTime)
             {
@@ -126,7 +126,7 @@ public class Piece : MonoBehaviour
             nextDownTime = Time.time;
         }
 
-        if (blockPiece.triggered) {
+        if (blockPiece.triggered || TouchControls.WasPressed(TouchAction.HardDrop)) {
             HardDrop();
         }
 
@@ -135,7 +135,7 @@ public class Piece : MonoBehaviour
             Step();
         }
 
-        if (savePiece.triggered)
+        if (savePiece.triggered || TouchControls.WasPressed(TouchAction.Hold))
         {
             SavePiece();
         }

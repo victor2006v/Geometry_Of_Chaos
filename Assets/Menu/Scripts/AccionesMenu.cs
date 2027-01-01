@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -41,7 +42,7 @@ public class AccionesMenu : MonoBehaviour{
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame)
         {
             done = false;
             done2 = false;
@@ -87,13 +88,19 @@ public class AccionesMenu : MonoBehaviour{
         }
     }
 
+    // Disabling the module while it is still processing a tap makes it throw an exception.
+    private IEnumerator DisableInput() {
+        yield return new WaitForEndOfFrame();
+        input.enabled = false;
+    }
+
     public void Back(){
         MenuManager.instance.CountClicks();
         SoundFXManager.instance.PlaySoundFXClip(cancelSFX, transform, 1f, false);
         SceneManager.LoadScene(0);;
     }
     public void Keyboard() {
-        input.enabled = false;
+        StartCoroutine(DisableInput());
         settings = false;
         keyboard = true;
         done2 = false;
@@ -103,7 +110,7 @@ public class AccionesMenu : MonoBehaviour{
         keyboardAnimation.SetTrigger("moveUpTrigger");
     }
     public void BackSettingsKeyboard(){
-        input.enabled = false;
+        StartCoroutine(DisableInput());
         keyboard = false;
         settings = true;
         done = false;
@@ -114,7 +121,7 @@ public class AccionesMenu : MonoBehaviour{
     }
     public void BackSettingsGamepad()
     {
-        input.enabled = false;
+        StartCoroutine(DisableInput());
         gamepad = false;
         settings = true;
         done = false;
@@ -125,7 +132,7 @@ public class AccionesMenu : MonoBehaviour{
     }
 
     public void Gamepad() {
-        input.enabled = false;
+        StartCoroutine(DisableInput());
         settings = false;
         gamepad = true;
         done3 = false;

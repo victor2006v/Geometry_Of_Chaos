@@ -68,15 +68,9 @@ public class LetterManager : MonoBehaviour {
         }
 
         if (down.triggered && !done) {
-            currentLetters[currentLetterIndex]++;
-            if (currentLetters[currentLetterIndex] > 'Z')
-                currentLetters[currentLetterIndex] = 'A';
-            SoundFXManager.instance.PlaySoundFXClip(moveSFX, transform, 1f, false);
+            NextLetter(currentLetterIndex);
         } else if (up.triggered && !done) {
-            currentLetters[currentLetterIndex]--;
-            if (currentLetters[currentLetterIndex] < 'A')
-                currentLetters[currentLetterIndex] = 'Z';
-            SoundFXManager.instance.PlaySoundFXClip(moveSFX, transform, 1f, false);
+            PreviousLetter(currentLetterIndex);
         }
 
         if (submit.triggered)
@@ -107,6 +101,23 @@ public class LetterManager : MonoBehaviour {
         UpdateLetters();
         HighlightCurrentLetter(); // Resalta la letra actual
 
+    }
+
+    // The on-screen arrows also call these two.
+    public void NextLetter(int index) {
+        currentLetterIndex = index;
+        currentLetters[index]++;
+        if (currentLetters[index] > 'Z')
+            currentLetters[index] = 'A';
+        SoundFXManager.instance.PlaySoundFXClip(moveSFX, transform, 1f, false);
+    }
+
+    public void PreviousLetter(int index) {
+        currentLetterIndex = index;
+        currentLetters[index]--;
+        if (currentLetters[index] < 'A')
+            currentLetters[index] = 'Z';
+        SoundFXManager.instance.PlaySoundFXClip(moveSFX, transform, 1f, false);
     }
 
     private void UpdateLetters() {

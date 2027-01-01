@@ -33,12 +33,10 @@ public class GameDataController : MonoBehaviour
         Debug.Log("Linias: " + gameData.lines_destroyed);
         gameData.ghost_piece = ghost.ghostPiece;
         gameData.level = board.level;
-        SaveGameData.SaveDataInfo(gameData);
     }
 
     public void saveName()
     {
         gameData.name = LetterManager.instance.playerName;
-        SaveGameData.SaveNameInfo(gameData);
     }
 }

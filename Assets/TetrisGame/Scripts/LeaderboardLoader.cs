@@ -30,7 +30,8 @@ public class LeaderboardLoader : MonoBehaviour {
         IsDone = true;
     }
 
-    private static LeaderboardEntry[] ReadEntries(UnityWebRequest request) {
+    /// <summary>Scores in a finished request, highest first. Null if it failed.</summary>
+    public static LeaderboardEntry[] ReadEntries(UnityWebRequest request) {
         if (request.result != UnityWebRequest.Result.Success) {
             Debug.LogWarning("Leaderboard unavailable: " + request.error);
             return null;

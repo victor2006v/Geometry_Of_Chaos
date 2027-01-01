@@ -11,6 +11,8 @@ public class StatisticsScene : MonoBehaviour
 
     [SerializeField] private GameObject firstToSelect;
 
+    private const float IgnoreTouchTime = 1f;
+
     public void OnEnable()
     {
         EventSystem.current.SetSelectedGameObject(firstToSelect);
@@ -20,6 +22,11 @@ public class StatisticsScene : MonoBehaviour
     }
     public void ReturnToMenu()
     {
+        // This button appears where the drop button was, so a last tap of the game must not skip the results.
+        if (TouchMode.Active && Time.timeSinceLevelLoad < IgnoreTouchTime)
+        {
+            return;
+        }
         SoundFXManager.instance.PlaySoundFXClip(cancelSFX, transform, 1f, false);
         SceneManager.LoadScene(0);
     }
