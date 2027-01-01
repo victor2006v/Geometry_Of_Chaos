@@ -17,17 +17,48 @@
   <img src="https://img.shields.io/badge/API-Vercel-000000?logo=vercel" alt="Vercel">
 </p>
 
-*Geometry of Chaos* began as a final course project by Joel and Victor, and is now being prepared for
-public release.
+<p align="center">
+  <a href="https://victorcarrillo.itch.io/geometry-of-chaos"><img src="https://img.shields.io/badge/Play_in_your_browser-itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white" alt="Play in your browser on itch.io"></a>
+  <a href="https://www.youtube.com/watch?v=IowJXdYhl2E"><img src="https://img.shields.io/badge/Watch_the_trailer-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch the trailer on YouTube"></a>
+</p>
+
+<p align="center">
+  <img src="docs/images/gameplay.gif" alt="A bomb item falling onto the board during a game" width="630">
+</p>
+
+Play it in the browser, or download it for **Windows**, **Linux** or **Android**, on
+[itch.io](https://victorcarrillo.itch.io/geometry-of-chaos). It is free.
+
+## Contents
+
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [How to play](#how-to-play)
+- [Architecture](#architecture)
+- [Getting started](#getting-started)
+- [Authors](#authors)
 
 ## Features
 
-- Hold slot, next-piece preview, optional ghost piece, wall kicks and lock delay
-- Three difficulties, with speed and music that ramp up as you level
-- Five items that help or sabotage the player
-- Online top ten per difficulty
-- Keyboard and gamepad support, with rebindable controls
-- Playable on Android phones and tablets, in portrait or landscape, with on-screen buttons
+- **Items that change the game:** five of them, some helpful and some not
+- **Three difficulties**, with speed and music that ramp up as you level
+- **Online top ten** for each difficulty
+- **The mechanics you expect:** hold slot, next-piece preview, optional ghost piece, wall kicks and lock delay
+- **Keyboard, gamepad and touch**, with rebindable controls
+- **Responsive layout** for computers, phones and tablets, in portrait or landscape
+
+## Screenshots
+
+| Fast clock | Freeze clock |
+|:---:|:---:|
+| ![Fast clock item on the board](docs/images/fast-clock.jpg) | ![Freeze clock item on the board](docs/images/freeze-clock.jpg) |
+| **Point multiplier** | **Classic mode** |
+| ![Point multiplier item on the board](docs/images/double-points.jpg) | ![Classic mode with a four-line clear ready](docs/images/classic-mode.jpg) |
+
+## How to play
+
+Fill rows to clear them. Clearing four at once is worth far more than clearing them one by one. In Hard
+and Extreme, items also fall onto the board and take effect whether you want them or not.
 
 ### Difficulties
 
@@ -39,7 +70,7 @@ public release.
 
 ### Items
 
-After the first one, an item drops every 25 to 45 seconds.
+The first item drops after 10 to 15 seconds, and then one drops every 25 to 45 seconds.
 
 | Item | Effect |
 |---|---|
@@ -72,9 +103,12 @@ flowchart LR
     API --> DB[("MongoDB Atlas")]
 ```
 
-The game never connects to the database. It only knows the API's public URL, so no credentials ship
-with the build. The API checks each score against the game's rules and limits submissions per
-address. If it cannot be reached, the leaderboard shows as offline and the game stays playable.
+- **No credentials in the game.** It never connects to the database. It only knows the API's public URL.
+- **Scores are checked on the server.** The API rejects any score that the game's rules do not allow for
+  the number of lines cleared.
+- **Submissions are limited** to five per minute per address. Addresses are hashed before they are stored.
+- **It works offline.** If the API cannot be reached, the leaderboard shows as offline and the game stays
+  playable.
 
 ### Where to look
 
@@ -106,7 +140,9 @@ The leaderboard works without any setup. Scores from the Editor go to the live t
 To build for Android, install the *Android Build Support* module from Unity Hub, switch the platform in
 `File > Build Settings` and press Build.
 
-To run the API tests, with Node.js 24:
+### API tests
+
+With Node.js 24:
 
 ```
 cd leaderboard-api
@@ -117,6 +153,7 @@ npm test
 ## Authors
 
 Made by **Joel** and **Victor Carrillo** ([portfolio](https://victorcn2006.github.io/mi-portfolio/)).
+It began as their final course project in 2025, and Victor prepared the public release.
 
 The original design is in the
 [Game Design Document](https://www.notion.so/Geometria-Del-Caos-GDD-Game-Design-Document-1e4e2e723ea7803480d5e4bfe2be5ac5?pvs=4).
