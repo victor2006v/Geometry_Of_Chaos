@@ -153,7 +153,7 @@ npm test
 ## Authors
 
 Made by **Joel** and **Victor Carrillo** ([portfolio](https://victorcn2006.github.io/mi-portfolio/)).
-It began as their final course project in 2025, and Victor prepared the public release.
+It began as their final course project in 2025.
 
 The original design is in the
 [Game Design Document](https://www.notion.so/Geometria-Del-Caos-GDD-Game-Design-Document-1e4e2e723ea7803480d5e4bfe2be5ac5?pvs=4).
